@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap');
+
+:root {
+  --marvel-red: #E23636;
+  --marvel-blue: #003399;
+  --marvel-yellow: #FFD700;
+  --black: #000000;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #ffeb3b; /* bright yellow comic background */
+  background-image: 
+    radial-gradient(#d3a528 15%, transparent 16%), 
+    radial-gradient(#d3a528 15%, transparent 16%);
+  background-size: 10px 10px;
+  background-position: 0 0, 5px 5px;
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Neue', cursive;
+  color: var(--black);
+}
+
+h1, h2, h3, .title-font {
+  font-family: 'Bangers', cursive;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Typography styles */
+.hero-title {
+  font-size: 5rem;
+  color: var(--marvel-red);
+  text-shadow: 4px 4px 0 var(--black), -2px -2px 0 var(--black), 2px -2px 0 var(--black), -2px 2px 0 var(--black), 2px 2px 0 var(--white);
+  transform: rotate(-3deg);
+  text-align: center;
+  margin: 2rem 0;
+  letter-spacing: 4px;
+}
+
+/* Comic Page Layout */
+.comic-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 15px;
+  background-color: var(--white);
+  border: 8px solid var(--black);
+  box-shadow: 15px 15px 0 var(--black);
+}
+
+/* Comic Panel Base */
+.comic-panel {
+  border: 5px solid var(--black);
+  background-color: var(--white);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 6px 6px 0px rgba(0,0,0,1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.comic-panel:hover {
+  transform: scale(1.02);
+  z-index: 10;
+}
+
+.panel-content {
+  padding: 1.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Panel Sizes */
+.panel-hero {
+  grid-column: span 12;
+  min-height: 500px;
+  background-color: var(--marvel-blue);
+}
+
+.panel-half {
+  grid-column: span 6;
+  min-height: 400px;
+}
+
+.panel-third {
+  grid-column: span 4;
+  min-height: 350px;
+}
+
+/* Image styling */
+.comic-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-bottom: 4px solid var(--black);
+}
+
+/* Caption boxes */
+.caption {
+  background-color: var(--marvel-yellow);
+  border: 3px solid var(--black);
+  padding: 10px 15px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  box-shadow: 4px 4px 0 var(--black);
+  max-width: 80%;
+  z-index: 2;
+}
+
+.caption.bottom {
+  top: auto;
+  bottom: 10px;
+}
+
+/* Speech bubbles */
+.speech-bubble {
+  position: absolute;
+  background: var(--white);
+  border-radius: 50%;
+  border: 3px solid var(--black);
+  padding: 15px 25px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  box-shadow: 4px 4px 0 var(--black);
+  z-index: 2;
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 30%;
+  border-width: 15px 15px 0;
+  border-style: solid;
+  border-color: var(--black) transparent transparent;
+  display: block;
+  width: 0;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 32%;
+  border-width: 10px 10px 0;
+  border-style: solid;
+  border-color: var(--white) transparent transparent;
+  display: block;
+  width: 0;
+}
+
+/* Action words */
+.action-word {
+  position: absolute;
+  font-family: 'Bangers', cursive;
+  font-size: 4rem;
+  color: var(--marvel-yellow);
+  text-shadow: 3px 3px 0 var(--black), -2px -2px 0 var(--marvel-red), 2px -2px 0 var(--marvel-red);
+  transform: rotate(-15deg);
+  z-index: 3;
+}
+
+/* Specific Panel styles */
+.bg-red { background-color: var(--marvel-red); color: white; }
+.bg-blue { background-color: var(--marvel-blue); color: white; }
+.bg-yellow { background-color: var(--marvel-yellow); }
+
+/* Decorative halftone overlay for images */
+.halftone-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(rgba(0,0,0,0.15) 20%, transparent 20%);
+  background-size: 4px 4px;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .comic-page {
+    grid-template-columns: 1fr;
+    border-width: 4px;
+    padding: 10px;
+  }
+  .panel-hero, .panel-half, .panel-third {
+    grid-column: span 1 !important;
+  }
+  .hero-title {
+    font-size: 3.5rem;
+  }
+}
